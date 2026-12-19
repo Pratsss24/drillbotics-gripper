@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Prathamesh Bedre",
+    "description": {
+        "": "Builds the Drillbotics gripper as eight components with a full feature tree."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

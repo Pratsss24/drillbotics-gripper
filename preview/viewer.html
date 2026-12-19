@@ -1,0 +1,431 @@
+<title>Gripper Inspector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-bleed viewport with a fixed instrument rail; stacks under 900px. */
+:root{
+  --bg:#eceae6; --panel:#f6f5f3; --ink:#1b1c1e; --muted:#6a6f76;
+  --rule:#cfcdc8; --accent:#c75000; --good:#2f7d52;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17181a; --panel:#1f2124; --ink:#e8e6e3; --muted:#9298a1;
+  --rule:#32363b; --accent:#ff7a33; --good:#5fc08c; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#17181a; --panel:#1f2124; --ink:#e8e6e3; --muted:#9298a1;
+  --rule:#32363b; --accent:#ff7a33; --good:#5fc08c; color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);margin:0;overflow:hidden}
+*{box-sizing:border-box}
+
+#app{height:100%;display:flex;flex-direction:column}
+header{
+  display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;
+  padding-block:.6rem;border-bottom:1px solid var(--rule);background:var(--panel);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+header h1{font-size:1rem;font-weight:600;margin:0;letter-spacing:-.01em}
+header .sub{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+header .sub b{color:var(--accent);font-weight:600}
+
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;position:relative;min-width:0;background:var(--bg)}
+#stage canvas{display:block;width:100%;height:100%}
+#hint{
+  position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:.68rem;
+  color:var(--muted);pointer-events:none;
+  padding:0 0 .6rem max(16px,env(safe-area-inset-left,0px));
+}
+#rail{
+  width:272px;flex-shrink:0;overflow-y:auto;background:var(--panel);
+  border-left:1px solid var(--rule);
+  padding-block:.9rem 1.4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+@media (max-width:900px){
+  body{overflow:auto}
+  main{flex-direction:column}
+  #stage{height:58vh;min-height:320px;flex:none}
+  #rail{width:auto;border-left:0;border-top:1px solid var(--rule)}
+}
+
+h2{
+  font-family:var(--mono);font-size:.66rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--muted);margin:1.3rem 0 .5rem;
+}
+h2:first-of-type{margin-top:0}
+
+.seg{display:flex;gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.seg button{
+  flex:1;font:500 .78rem/1 var(--sans);padding:.52rem .3rem;cursor:pointer;
+  background:transparent;color:var(--ink);border:0;border-right:1px solid var(--rule);
+}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.views button{
+  font:500 .72rem/1 var(--mono);padding:.45rem .2rem;cursor:pointer;border-radius:3px;
+  background:transparent;color:var(--ink);border:1px solid var(--rule);
+}
+.views button:hover{border-color:var(--accent);color:var(--accent)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.parts{display:flex;flex-direction:column;gap:1px}
+.part{
+  display:flex;align-items:center;gap:.5rem;padding:.34rem .4rem;cursor:pointer;
+  border-radius:3px;font-size:.8rem;user-select:none;
+}
+.part:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.part input{accent-color:var(--accent);margin:0;flex-shrink:0}
+.swatch{width:11px;height:11px;border-radius:2px;flex-shrink:0;border:1px solid rgba(0,0,0,.25)}
+.part .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.part .vol{font-family:var(--mono);font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.part.off .nm,.part.off .vol{opacity:.4}
+
+.row{display:flex;align-items:center;gap:.6rem;margin-top:.45rem}
+.row label{font-size:.78rem;flex:1}
+input[type=range]{width:100%;accent-color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;font-size:.76rem}
+td{padding:.28rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+td:last-child{
+  text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  white-space:nowrap;padding-left:.5rem;
+}
+tr:last-child td{border-bottom:0}
+td .ok{color:var(--good)}
+.note{font-size:.72rem;color:var(--muted);line-height:1.45;margin:.5rem 0 0}
+#err{
+  display:none;margin:0;padding:.7rem;border:1px solid var(--accent);border-radius:3px;
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+}
+</style>
+
+<div id="app">
+  <header>
+    <h1>Drillbotics gripper</h1>
+    <span class="sub">PETG &middot; one DS3218MG &middot; parallel fingers <b>0&ndash;86&nbsp;mm</b> pad to pad &middot; <b>~401&nbsp;g</b></span>
+  </header>
+  <main>
+    <div id="stage"><div id="hint">drag to orbit &middot; scroll to zoom &middot; right-drag to pan</div></div>
+    <aside id="rail">
+      <p id="err"></p>
+
+      <h2>Pose</h2>
+      <div class="seg" id="poseSeg">
+        <button data-pose="closed" aria-pressed="true">Closed</button>
+        <button data-pose="open" aria-pressed="false">Open</button>
+      </div>
+
+      <h2>View</h2>
+      <div class="views" id="views">
+        <button data-view="iso">ISO</button>
+        <button data-view="front">FRONT</button>
+        <button data-view="side">SIDE</button>
+        <button data-view="top">TOP</button>
+      </div>
+
+      <h2>Parts</h2>
+      <div class="parts" id="parts"></div>
+
+      <h2>Inspect</h2>
+      <div class="row"><label for="sec">Section through X</label></div>
+      <input type="range" id="sec" min="0" max="100" value="100">
+      <p class="note" id="secNote">Off &mdash; drag to cut away the near side and look inside the body.</p>
+      <div class="row">
+        <label for="edges">Show edges</label>
+        <input type="checkbox" id="edges" checked style="accent-color:var(--accent)">
+      </div>
+
+      <h2>Verified numbers</h2>
+      <table>
+        <tr><td>Opening, pad to pad (parallel)</td><td>0.1&ndash;86.5 mm</td></tr>
+        <tr><td>Link swing</td><td>34.2&deg;</td></tr>
+        <tr><td>Servo torque needed</td><td>8.6 kgf&middot;cm</td></tr>
+        <tr><td>Servo margin</td><td class="ok">SF 2.32</td></tr>
+        <tr><td>Min transmission angle</td><td>43.5&deg;</td></tr>
+        <tr><td>Lowest printed-part SF</td><td class="ok">3.9</td></tr>
+        <tr><td>Printed mass</td><td>296 g</td></tr>
+        <tr><td>Interference, full stroke</td><td class="ok">clear</td></tr>
+      </table>
+      <p class="note">
+        The servo is an envelope mock-up, not a printed part &mdash; it is shown translucent.
+        Lowest hand-calc safety factor is the bell-crank rocker root, which is what FEM
+        Study&nbsp;2 goes after.
+      </p>
+    </aside>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById('stage');
+  var errEl = document.getElementById('err');
+  function fail(msg) { errEl.textContent = msg; errEl.style.display = 'block'; }
+
+  if (!window.THREE) { fail('three.js did not load.'); return; }
+
+  var root3 = document.documentElement;
+  var DARK = root3.getAttribute('data-theme') === 'dark' ||
+    (root3.getAttribute('data-theme') !== 'light' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+  // Part colours. The body is the quiet one; moving parts carry the accent so the
+  // mechanism reads at a glance. The servo is deliberately dull and translucent
+  // because it is a bought part and an envelope, not something to print.
+  var SKIN = {
+    body:   { c: 0x9aa0a8, o: 1,    label: 'Body (flange, bay, rails)' },
+    bellL:  { c: 0xc75000, o: 1,    label: 'Bell-crank L' },
+    bellR:  { c: 0xc75000, o: 1,    label: 'Bell-crank R' },
+    idlerL: { c: 0xd9792f, o: 1,    label: 'Idler link L' },
+    idlerR: { c: 0xd9792f, o: 1,    label: 'Idler link R' },
+    fingerL:{ c: 0x8c3a12, o: 1,    label: 'Finger L' },
+    fingerR:{ c: 0x8c3a12, o: 1,    label: 'Finger R' },
+    padL:   { c: 0x22262b, o: 1,    label: 'TPU pad L' },
+    padR:   { c: 0x22262b, o: 1,    label: 'TPU pad R' },
+    linkL:  { c: 0xe0a33c, o: 1,    label: 'Coupler link L' },
+    linkR:  { c: 0xe0a33c, o: 1,    label: 'Coupler link R' },
+    slider: { c: 0x4d8fb0, o: 1,    label: 'Scotch-yoke slider' },
+    crank:  { c: 0x2f7d52, o: 1,    label: 'Servo crank' },
+    servo:  { c: 0x70747a, o: 0.34, label: 'Servo (mock-up)' }
+  };
+  var ORDER = ['body','fingerL','fingerR','padL','padR','bellL','bellR','idlerL','idlerR',
+               'linkL','linkR','slider','crank','servo'];
+  var VOL = { body:150.7, fingerL:20.8, fingerR:20.8, padL:0.8, padR:0.8, bellL:20.0, bellR:20.0,
+              idlerL:15.7, idlerR:15.7, linkL:1.6, linkR:1.6, slider:7.1, crank:0.8, servo:32.9 };
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+  var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.localClippingEnabled = true;
+  stage.appendChild(renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x45484d, 0.95));
+  var key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(120, 220, 180);
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-160, 60, -120);
+  scene.add(fill);
+
+  // Model axes: +Z forward along the gripper, +Y the servo shaft. Rotating -90 deg
+  // about X stands it up the way the reference photo shows it, Z becoming screen up.
+  var root = new THREE.Group();
+  root.rotation.x = -Math.PI / 2;
+  scene.add(root);
+
+  var clip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1000);
+  var groups = {}, edgeLines = {}, built = false;
+
+  function buildPose(name, data) {
+    var g = new THREE.Group();
+    ORDER.forEach(function (p) {
+      var m = data[p]; if (!m) return;
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
+      if (m.n && m.n.length === m.v.length)
+        geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.n, 3));
+      else geo.computeVertexNormals();
+      geo.setIndex(m.t);
+      var skin = SKIN[p];
+      var mat = new THREE.MeshStandardMaterial({
+        color: skin.c, roughness: 0.55, metalness: 0.1,
+        transparent: skin.o < 1, opacity: skin.o,
+        side: THREE.DoubleSide, clippingPlanes: [clip]
+      });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.name = p; mesh.userData.part = p;
+      g.add(mesh);
+
+      if (m.e && m.e.length) {
+        var eg = new THREE.BufferGeometry();
+        eg.setAttribute('position', new THREE.Float32BufferAttribute(m.e, 3));
+        // Edges have to read on either host theme, so they take their colour
+        // from the scheme rather than being black and vanishing in dark mode.
+        var el = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({
+          color: DARK ? 0xf0eeea : 0x11131a,
+          transparent: true, opacity: DARK ? 0.22 : 0.3, clippingPlanes: [clip]
+        }));
+        el.userData.part = p;
+        g.add(el);
+        (edgeLines[name] = edgeLines[name] || []).push(el);
+      }
+    });
+    g.visible = false;
+    root.add(g);
+    return g;
+  }
+
+  var bounds = null;
+  function frame(view) {
+    if (!bounds) return;
+    var c = bounds.getCenter(new THREE.Vector3());
+    var r = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+    // Fit on whichever axis is tighter. On a tall narrow pane the horizontal
+    // field is the binding one, and fitting only the vertical crops the fingers.
+    var vfov = camera.fov * Math.PI / 180;
+    var hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+    var d = r / Math.sin(Math.min(vfov, hfov) / 2) * 1.08;
+    var dir = { iso:   new THREE.Vector3(0.78, 0.42, 0.95),
+                front: new THREE.Vector3(0, 0, 1),
+                side:  new THREE.Vector3(1, 0, 0.001),
+                top:   new THREE.Vector3(0.001, 1, 0.001) }[view] || new THREE.Vector3(1,0.5,1);
+    dir.normalize();
+    target.copy(c);
+    camera.position.copy(c).add(dir.multiplyScalar(d));
+    camera.up.set(0, 1, 0);
+    camera.lookAt(target);
+  }
+
+  var target = new THREE.Vector3();
+
+  // --- orbit: written out rather than pulled in, because the UMD three build on
+  // the allowed CDNs does not ship OrbitControls and a silent miss would be worse.
+  var drag = null;
+  function sph() {
+    var off = camera.position.clone().sub(target);
+    var radius = off.length();
+    return { r: radius, theta: Math.atan2(off.x, off.z), phi: Math.acos(Math.min(1, Math.max(-1, off.y / radius))) };
+  }
+  function setSph(s) {
+    s.phi = Math.min(Math.PI - 0.02, Math.max(0.02, s.phi));
+    camera.position.set(
+      target.x + s.r * Math.sin(s.phi) * Math.sin(s.theta),
+      target.y + s.r * Math.cos(s.phi),
+      target.z + s.r * Math.sin(s.phi) * Math.cos(s.theta));
+    camera.lookAt(target);
+  }
+  renderer.domElement.addEventListener('pointerdown', function (e) {
+    drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, s: sph() };
+    renderer.domElement.setPointerCapture(e.pointerId);
+  });
+  renderer.domElement.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.pan) {
+      var sc = drag.s.r * 0.0016;
+      var right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+      var up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+      var shift = right.multiplyScalar(-dx * sc).add(up.multiplyScalar(dy * sc));
+      target.add(shift); camera.position.add(shift); camera.lookAt(target);
+      drag.x = e.clientX; drag.y = e.clientY; drag.s = sph();
+    } else {
+      setSph({ r: drag.s.r, theta: drag.s.theta - dx * 0.0062, phi: drag.s.phi - dy * 0.0062 });
+    }
+  });
+  function endDrag(e) { if (drag) { try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (x) {} drag = null; } }
+  renderer.domElement.addEventListener('pointerup', endDrag);
+  renderer.domElement.addEventListener('pointercancel', endDrag);
+  renderer.domElement.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  renderer.domElement.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var s = sph();
+    s.r = Math.min(2400, Math.max(40, s.r * (1 + Math.sign(e.deltaY) * 0.1)));
+    setSph(s);
+  }, { passive: false });
+
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (built) renderer.render(scene, camera);
+  })();
+
+  // ------------------------------------------------------------------ controls
+  var pose = 'closed', hidden = {};
+
+  function applyVisibility() {
+    Object.keys(groups).forEach(function (k) { groups[k].visible = (k === pose); });
+    var showEdges = document.getElementById('edges').checked;
+    Object.keys(groups).forEach(function (k) {
+      groups[k].children.forEach(function (o) {
+        var isEdge = o.isLineSegments;
+        o.visible = !hidden[o.userData.part] && (!isEdge || showEdges);
+      });
+    });
+  }
+
+  function buildPartList() {
+    var host = document.getElementById('parts');
+    ORDER.forEach(function (p) {
+      var row = document.createElement('label');
+      row.className = 'part';
+      row.innerHTML =
+        '<input type="checkbox" checked id="p_' + p + '">' +
+        '<span class="swatch" style="background:#' + SKIN[p].c.toString(16).padStart(6, '0') + '"></span>' +
+        '<span class="nm">' + SKIN[p].label + '</span>' +
+        '<span class="vol">' + VOL[p].toFixed(1) + ' cm&sup3;</span>';
+      row.querySelector('input').addEventListener('change', function () {
+        hidden[p] = !this.checked;
+        row.classList.toggle('off', !this.checked);
+        applyVisibility();
+      });
+      host.appendChild(row);
+    });
+  }
+
+  document.getElementById('poseSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    pose = b.dataset.pose;
+    [].forEach.call(this.querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    applyVisibility();
+  });
+  document.getElementById('views').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) frame(b.dataset.view);
+  });
+  document.getElementById('edges').addEventListener('change', applyVisibility);
+
+  var sec = document.getElementById('sec'), secNote = document.getElementById('secNote');
+  sec.addEventListener('input', function () {
+    var t = Number(this.value);
+    // Normal is -X and the constant is the cut position, so the kept half is
+    // p.x <= x. Rotating the model about X leaves model X as world X, so the
+    // slider reads in the same millimetres the drawings use.
+    var x = -48 + (t / 100) * 100;
+    clip.constant = x;
+    if (t >= 100) secNote.textContent = 'Off — drag to cut away the near side and look inside the body.';
+    else secNote.textContent = 'Cut at X = ' + x.toFixed(0) + ' mm';
+  });
+
+  // ---------------------------------------------------------------------- data
+  fetch('gripper.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    groups.closed = buildPose('closed', d.poses.closed);
+    groups.open = buildPose('open', d.poses.open);
+    built = true;
+    buildPartList();
+    applyVisibility();
+    resize();
+    // The world matrices must be current before measuring: Box3.setFromObject
+    // refreshes the object's own matrix but not its parents', so without this it
+    // measures the model lying down, before root's stand-up rotation, and aims
+    // the camera at a point the gripper is nowhere near. Both poses are included
+    // so the view does not jump when the jaw opens.
+    scene.updateMatrixWorld(true);
+    bounds = new THREE.Box3().setFromObject(root);
+    frame('iso');
+  }).catch(function (e) {
+    fail('Could not load the model data (' + e.message + ').');
+  });
+
+  resize();
+})();
+</script>

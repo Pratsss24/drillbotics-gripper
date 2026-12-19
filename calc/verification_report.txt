@@ -1,0 +1,72 @@
+Evaluating the locked design (pass --search to re-run the sweep).
+
+================= SELECTED DESIGN =================
+jaw pivot            = (+/-17, z 104) mm from flange centre
+finger length Lf     = 80 mm      (pivot -> fingertip)
+finger offset fOff   = 230.332 deg   (finger axis vs rocker arm)
+crank radius r2      = 9 mm      (servo pin, Scotch-yoke)
+coupler link r3      = 22 mm  x2  (slider pin -> jaw lever pin)
+jaw rocker r4        = 24 mm      (pivot -> coupler pin)
+servo shaft          = z 72 mm, on centreline
+slider travel        = z 63.0 .. 81.0 mm  (stroke 18.0 mm = 2*r2)
+
+--- performance ---
+fingertip gap        : 0.0 -> 85.1 mm
+jaw lever swing      : -148.2 -> -117.1 deg
+servo travel         : 180 deg (-90 .. +90), one standard half-turn
+min transmission ang : 53.9 deg   (>40 deg healthy)
+servo torque, worst  : 7.7 kgf.cm -> DS3218MG 20 kgf.cm, SF 2.59
+
+--- gap vs servo angle (for CAD poses and servo trim) ---
+  phi deg | slider z | jaw deg | gap mm | mu deg
+     -90  |    63.0  | -117.1  |  85.1  |    54
+     -70  |    63.5  | -118.5  |  81.5  |    57
+     -50  |    65.1  | -122.2  |  71.9  |    65
+     -30  |    67.5  | -127.2  |  58.5  |    75
+     -10  |    70.4  | -132.5  |  43.7  |    86
+      10  |    73.6  | -137.7  |  29.4  |    83
+      30  |    76.5  | -142.1  |  17.1  |    73
+      50  |    78.9  | -145.4  |   7.8  |    66
+      70  |    80.5  | -147.5  |   2.0  |    61
+      90  |    81.0  | -148.2  |   0.0  |    60
+
+=== LOAD PATH ===
+grip force per jaw   : 19.6 N   (2 kg / 2 jaws / mu 0.5)
+jaw moment at pivot  : 1570 N.mm
+coupler axial (x2)  : 151 N   at mu = 60 deg
+slider axial (x2)   : 152 N
+
+coupler link 10 x 5 mm, L = 22 mm:
+  Euler buckling Pcr : 4248 N    SF 28.1
+  direct stress      : 3.02 MPa  SF 11.6
+
+=== FINGER  (root 12 x 18 mm, tapering to 12 mm) ===
+design load          : 19.62 N x 2 shock = 39.2 N at the tip
+in-plane  (grip dir) : 4.84 MPa  SF 7.2  tip defl 0.57 mm
+out-of-plane (worst) : 7.27 MPa  SF 4.8  tip defl 1.29 mm
+allowable            : 35 MPa (printed PETG, ~70% of 50 MPa bulk)
+
+=== PIVOT PIN  (O5 A2 stainless, double shear) ===
+resultant load       : 156 N
+pin shear            : 4.0 MPa   SF 50
+PETG boss bearing    : 2.60 MPa  SF 13.4  (O5 x 12 mm)
+
+=== FLANGE  (8 mm plate, 4x M4 on a 56 mm square) ===
+overhung moment      : 7.2 N.m  (39 N at 184 mm reach)
+worst bolt tension   : 129 N -> 14.7 MPa  SF 44 on A2-70
+flange root bending  : governing PETG section - verify in ANSYS
+
+=== MASS (from CAD solid volume) ===
+printed volume       : 129.1 cm3 -> 164 g if solid
+as printed (~85% dense): ~139 g
++ servo 60 g, pins / bolts / pads ~30 g
+gripper total        : ~229 g
+
+================= GOVERNING RESULTS =================
+gap 0-85 mm | servo 7.7 kgf.cm (SF 2.59 on DS3218MG) | min mu 54 deg
+  SF   4.8  finger root (out-of-plane)
+  SF  11.6  coupler direct
+  SF  13.4  pivot boss bearing
+  SF  28.1  coupler buckling
+
+lowest printed-part SF = 4.8  -> confirm in ANSYS
