@@ -381,10 +381,29 @@ function buildBody() {
     body = body.fuse(inXZ(drawRectangle(RAIL.x1 - (B.w / 2 - 1), C.z0 + 4 - (B.z1 - 1))
       .translate([sx * (RAIL.x1 + B.w / 2 - 1) / 2, (B.z1 - 1 + C.z0 + 4) / 2]),
       Y.strutLo, Y.strutHi));
+    // --- 45 deg gussets at the strut joints (Rev D.1, after FEM study 3).
+    // Each strut met the upper plate over only 1 x 4 mm and the rail tie over
+    // 0.5 mm, and the FEM peak sat at those re-entrant corners. A triangle in
+    // the YZ plane, extruded across the strut width in X, fills each corner.
+    const sX = [sx * (B.w / 2 - 1), sx * RAIL.x1].sort((p, q) => p - q);
+    const tri = (p0, p1, p2) => inYZ(draw(p0).lineTo(p1).lineTo(p2).close(), sX[0], sX[1]);
+    const G = 4;
+    // strut top (z 108) into the upper plate's outer face (Y 12)
+    body = body.fuse(tri([Y.plateHiB - 0.5, C.z0 + 4 - 0.5], [Y.plateHiB + G, C.z0 + 4 - 0.5], [Y.plateHiB - 0.5, C.z0 + 4 + G]));
+    // strut underside (Y 11) into the upper plate's back face (z 104)
+    body = body.fuse(tri([Y.strutLo + 0.5, C.z0 + 0.5], [Y.strutLo - 3, C.z0 + 0.5], [Y.strutLo + 0.5, C.z0 - 3]));
+    // strut face (Y 19.5) onto the top of the rail tie (z 100)
+    body = body.fuse(tri([Y.strutHi - 0.5, FR.z1 - 0.5], [Y.strutHi + 3, FR.z1 - 0.5], [Y.strutHi - 0.5, FR.z1 + 3]));
+    // rail inner face into the tie's back face, in the plane of the slider: small,
+    // because the slider's rounded corner passes 1 mm away at full close
+    body = body.fuse(inXZ(draw([sx * RAIL.x0, FR.z0 - 1]).lineTo([sx * (RAIL.x0 - 1), FR.z0 + 0.3])
+      .lineTo([sx * RAIL.x0, FR.z0 + 0.3]).close(), Y.railLo, Y.railHi));
+    // pivot bores last, and through the gussets, so the pins still go in from +Y
     for (const g of [G1(sx), G2(sx)])
-      body = body.cut(inXZ(drawCircle(PIN.fit / 2).translate(g), Y.plateLoA - 1, Y.plateHiB + 1));
+      body = body.cut(inXZ(drawCircle(PIN.fit / 2).translate(g), Y.plateLoA - 1, Y.plateHiB + G + 1));
   }
   FILLETS.push('clevis closed by spine + 2 posts + 2 struts');
+  FILLETS.push('strut joints: 45 deg gussets, 4 mm / 3 mm / 3 mm, plus 1 mm at the rail tie');
 
   return body;
 }

@@ -212,7 +212,7 @@ pins), a full-height block ahead of the link ends, then a 14 mm blade tapering 1
 | Coupler, direct / buckling | 3.51 MPa | 10.0 / 13.9 |
 | Flange bolt (9.44 N·m at 241 mm) | 19.0 MPa | 34 |
 
-**Not settled by hand:** the clevis plates. Treated as unbraced 6 mm cantilevers they come
+**Checked by FEM (SimScale, 2026-12-24, see `FEM_SIMSCALE.md`):** bell crank 8.63 MPa (SF 4.1), finger 3.4 / 2.8 MPa, body 14.5 MPa (SF 2.4) at unfilleted rail/strut corners, then **12.1 MPa (SF 2.9) after adding strut gussets (Rev D.1)**; clevis plates under 3 MPa. Previously **not settled by hand:** the clevis plates. Treated as unbraced 6 mm cantilevers they come
 out at 17.7 MPa, SF 2.0 — but they are tied into a box, so that is a lower bound and the real
 figure needs FEM. `FEM_PROCEDURE.md` is still written for Rev C and has not been redone.
 

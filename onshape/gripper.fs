@@ -760,100 +760,212 @@ export const gripper_body = defineFeature(function(context is Context, id is Id,
             "operationType" : BooleanOperationType.UNION });
 
     var sk51 = newSketchOnPlane(context, id + "sk51", {
-            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skArc(sk51, "c0", { "start" : vector(-25.7, 112) * millimeter, "mid" : vector(-23, 114.7) * millimeter, "end" : vector(-20.3, 112) * millimeter });
-    skArc(sk51, "c1", { "start" : vector(-20.3, 112) * millimeter, "mid" : vector(-23, 109.3) * millimeter, "end" : vector(-25.7, 112) * millimeter });
+            "sketchPlane" : plane(vector(-27.5, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk51, "c0", { "start" : vector(11.5, 107.5) * millimeter, "end" : vector(16, 107.5) * millimeter });
+    skLineSegment(sk51, "c1", { "start" : vector(16, 107.5) * millimeter, "end" : vector(11.5, 112) * millimeter });
+    skLineSegment(sk51, "c2", { "start" : vector(11.5, 112) * millimeter, "end" : vector(11.5, 107.5) * millimeter });
     skSolve(sk51);
     opExtrude(context, id + "ex51", {
             "entities" : qSketchRegion(id + "sk51"),
-            "direction" : vector(0, 1, 0),
+            "direction" : vector(1, 0, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 31 * millimeter });
-    opBoolean(context, id + "bo51", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex51", EntityType.BODY),
-            "operationType" : BooleanOperationType.SUBTRACTION });
+            "endDepth" : 12.5 * millimeter });
+    opBoolean(context, id + "bo51", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex51", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
 
     var sk52 = newSketchOnPlane(context, id + "sk52", {
-            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skArc(sk52, "c0", { "start" : vector(-45.7, 112) * millimeter, "mid" : vector(-43, 114.7) * millimeter, "end" : vector(-40.3, 112) * millimeter });
-    skArc(sk52, "c1", { "start" : vector(-40.3, 112) * millimeter, "mid" : vector(-43, 109.3) * millimeter, "end" : vector(-45.7, 112) * millimeter });
+            "sketchPlane" : plane(vector(-27.5, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk52, "c0", { "start" : vector(11.5, 104.5) * millimeter, "end" : vector(8, 104.5) * millimeter });
+    skLineSegment(sk52, "c1", { "start" : vector(8, 104.5) * millimeter, "end" : vector(11.5, 101) * millimeter });
+    skLineSegment(sk52, "c2", { "start" : vector(11.5, 101) * millimeter, "end" : vector(11.5, 104.5) * millimeter });
     skSolve(sk52);
     opExtrude(context, id + "ex52", {
             "entities" : qSketchRegion(id + "sk52"),
-            "direction" : vector(0, 1, 0),
+            "direction" : vector(1, 0, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 31 * millimeter });
-    opBoolean(context, id + "bo52", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex52", EntityType.BODY),
-            "operationType" : BooleanOperationType.SUBTRACTION });
+            "endDepth" : 12.5 * millimeter });
+    opBoolean(context, id + "bo52", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex52", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
 
     var sk53 = newSketchOnPlane(context, id + "sk53", {
-            "sketchPlane" : plane(vector(0, -17, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skLineSegment(sk53, "c0", { "start" : vector(52, 104) * millimeter, "end" : vector(56, 104) * millimeter });
-    skLineSegment(sk53, "c1", { "start" : vector(56, 104) * millimeter, "end" : vector(56, 112) * millimeter });
-    skLineSegment(sk53, "c2", { "start" : vector(56, 112) * millimeter, "end" : vector(52, 112) * millimeter });
-    skLineSegment(sk53, "c3", { "start" : vector(52, 112) * millimeter, "end" : vector(52, 104) * millimeter });
+            "sketchPlane" : plane(vector(-27.5, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk53, "c0", { "start" : vector(19, 99.5) * millimeter, "end" : vector(22.5, 99.5) * millimeter });
+    skLineSegment(sk53, "c1", { "start" : vector(22.5, 99.5) * millimeter, "end" : vector(19, 103) * millimeter });
+    skLineSegment(sk53, "c2", { "start" : vector(19, 103) * millimeter, "end" : vector(19, 99.5) * millimeter });
     skSolve(sk53);
     opExtrude(context, id + "ex53", {
             "entities" : qSketchRegion(id + "sk53"),
-            "direction" : vector(0, 1, 0),
+            "direction" : vector(1, 0, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 29 * millimeter });
+            "endDepth" : 12.5 * millimeter });
     opBoolean(context, id + "bo53", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex53", EntityType.BODY)]),
             "operationType" : BooleanOperationType.UNION });
 
     var sk54 = newSketchOnPlane(context, id + "sk54", {
-            "sketchPlane" : plane(vector(0, 5, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skLineSegment(sk54, "c0", { "start" : vector(13, 89.5) * millimeter, "end" : vector(16, 89.5) * millimeter });
-    skLineSegment(sk54, "c1", { "start" : vector(16, 89.5) * millimeter, "end" : vector(16, 94) * millimeter });
-    skLineSegment(sk54, "c2", { "start" : vector(16, 94) * millimeter, "end" : vector(13, 94) * millimeter });
-    skLineSegment(sk54, "c3", { "start" : vector(13, 94) * millimeter, "end" : vector(13, 89.5) * millimeter });
+            "sketchPlane" : plane(vector(0, 19, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skLineSegment(sk54, "c0", { "start" : vector(-24.5, 93) * millimeter, "end" : vector(-23.5, 94.3) * millimeter });
+    skLineSegment(sk54, "c1", { "start" : vector(-23.5, 94.3) * millimeter, "end" : vector(-24.5, 94.3) * millimeter });
+    skLineSegment(sk54, "c2", { "start" : vector(-24.5, 94.3) * millimeter, "end" : vector(-24.5, 93) * millimeter });
     skSolve(sk54);
     opExtrude(context, id + "ex54", {
             "entities" : qSketchRegion(id + "sk54"),
             "direction" : vector(0, 1, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 14.5 * millimeter });
+            "endDepth" : 8 * millimeter });
     opBoolean(context, id + "bo54", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex54", EntityType.BODY)]),
             "operationType" : BooleanOperationType.UNION });
 
     var sk55 = newSketchOnPlane(context, id + "sk55", {
-            "sketchPlane" : plane(vector(0, 11, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skLineSegment(sk55, "c0", { "start" : vector(15, 93) * millimeter, "end" : vector(27.5, 93) * millimeter });
-    skLineSegment(sk55, "c1", { "start" : vector(27.5, 93) * millimeter, "end" : vector(27.5, 108) * millimeter });
-    skLineSegment(sk55, "c2", { "start" : vector(27.5, 108) * millimeter, "end" : vector(15, 108) * millimeter });
-    skLineSegment(sk55, "c3", { "start" : vector(15, 108) * millimeter, "end" : vector(15, 93) * millimeter });
+            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skArc(sk55, "c0", { "start" : vector(-25.7, 112) * millimeter, "mid" : vector(-23, 114.7) * millimeter, "end" : vector(-20.3, 112) * millimeter });
+    skArc(sk55, "c1", { "start" : vector(-20.3, 112) * millimeter, "mid" : vector(-23, 109.3) * millimeter, "end" : vector(-25.7, 112) * millimeter });
     skSolve(sk55);
     opExtrude(context, id + "ex55", {
             "entities" : qSketchRegion(id + "sk55"),
             "direction" : vector(0, 1, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 8.5 * millimeter });
-    opBoolean(context, id + "bo55", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex55", EntityType.BODY)]),
-            "operationType" : BooleanOperationType.UNION });
+            "endDepth" : 35 * millimeter });
+    opBoolean(context, id + "bo55", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex55", EntityType.BODY),
+            "operationType" : BooleanOperationType.SUBTRACTION });
 
     var sk56 = newSketchOnPlane(context, id + "sk56", {
             "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skArc(sk56, "c0", { "start" : vector(20.3, 112) * millimeter, "mid" : vector(23, 114.7) * millimeter, "end" : vector(25.7, 112) * millimeter });
-    skArc(sk56, "c1", { "start" : vector(25.7, 112) * millimeter, "mid" : vector(23, 109.3) * millimeter, "end" : vector(20.3, 112) * millimeter });
+    skArc(sk56, "c0", { "start" : vector(-45.7, 112) * millimeter, "mid" : vector(-43, 114.7) * millimeter, "end" : vector(-40.3, 112) * millimeter });
+    skArc(sk56, "c1", { "start" : vector(-40.3, 112) * millimeter, "mid" : vector(-43, 109.3) * millimeter, "end" : vector(-45.7, 112) * millimeter });
     skSolve(sk56);
     opExtrude(context, id + "ex56", {
             "entities" : qSketchRegion(id + "sk56"),
             "direction" : vector(0, 1, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 31 * millimeter });
+            "endDepth" : 35 * millimeter });
     opBoolean(context, id + "bo56", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex56", EntityType.BODY),
             "operationType" : BooleanOperationType.SUBTRACTION });
 
     var sk57 = newSketchOnPlane(context, id + "sk57", {
-            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
-    skArc(sk57, "c0", { "start" : vector(40.3, 112) * millimeter, "mid" : vector(43, 114.7) * millimeter, "end" : vector(45.7, 112) * millimeter });
-    skArc(sk57, "c1", { "start" : vector(45.7, 112) * millimeter, "mid" : vector(43, 109.3) * millimeter, "end" : vector(40.3, 112) * millimeter });
+            "sketchPlane" : plane(vector(0, -17, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skLineSegment(sk57, "c0", { "start" : vector(52, 104) * millimeter, "end" : vector(56, 104) * millimeter });
+    skLineSegment(sk57, "c1", { "start" : vector(56, 104) * millimeter, "end" : vector(56, 112) * millimeter });
+    skLineSegment(sk57, "c2", { "start" : vector(56, 112) * millimeter, "end" : vector(52, 112) * millimeter });
+    skLineSegment(sk57, "c3", { "start" : vector(52, 112) * millimeter, "end" : vector(52, 104) * millimeter });
     skSolve(sk57);
     opExtrude(context, id + "ex57", {
             "entities" : qSketchRegion(id + "sk57"),
             "direction" : vector(0, 1, 0),
             "endBound" : BoundingType.BLIND,
-            "endDepth" : 31 * millimeter });
-    opBoolean(context, id + "bo57", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex57", EntityType.BODY),
+            "endDepth" : 29 * millimeter });
+    opBoolean(context, id + "bo57", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex57", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk58 = newSketchOnPlane(context, id + "sk58", {
+            "sketchPlane" : plane(vector(0, 5, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skLineSegment(sk58, "c0", { "start" : vector(13, 89.5) * millimeter, "end" : vector(16, 89.5) * millimeter });
+    skLineSegment(sk58, "c1", { "start" : vector(16, 89.5) * millimeter, "end" : vector(16, 94) * millimeter });
+    skLineSegment(sk58, "c2", { "start" : vector(16, 94) * millimeter, "end" : vector(13, 94) * millimeter });
+    skLineSegment(sk58, "c3", { "start" : vector(13, 94) * millimeter, "end" : vector(13, 89.5) * millimeter });
+    skSolve(sk58);
+    opExtrude(context, id + "ex58", {
+            "entities" : qSketchRegion(id + "sk58"),
+            "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 14.5 * millimeter });
+    opBoolean(context, id + "bo58", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex58", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk59 = newSketchOnPlane(context, id + "sk59", {
+            "sketchPlane" : plane(vector(0, 11, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skLineSegment(sk59, "c0", { "start" : vector(15, 93) * millimeter, "end" : vector(27.5, 93) * millimeter });
+    skLineSegment(sk59, "c1", { "start" : vector(27.5, 93) * millimeter, "end" : vector(27.5, 108) * millimeter });
+    skLineSegment(sk59, "c2", { "start" : vector(27.5, 108) * millimeter, "end" : vector(15, 108) * millimeter });
+    skLineSegment(sk59, "c3", { "start" : vector(15, 108) * millimeter, "end" : vector(15, 93) * millimeter });
+    skSolve(sk59);
+    opExtrude(context, id + "ex59", {
+            "entities" : qSketchRegion(id + "sk59"),
+            "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 8.5 * millimeter });
+    opBoolean(context, id + "bo59", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex59", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk60 = newSketchOnPlane(context, id + "sk60", {
+            "sketchPlane" : plane(vector(15, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk60, "c0", { "start" : vector(11.5, 107.5) * millimeter, "end" : vector(16, 107.5) * millimeter });
+    skLineSegment(sk60, "c1", { "start" : vector(16, 107.5) * millimeter, "end" : vector(11.5, 112) * millimeter });
+    skLineSegment(sk60, "c2", { "start" : vector(11.5, 112) * millimeter, "end" : vector(11.5, 107.5) * millimeter });
+    skSolve(sk60);
+    opExtrude(context, id + "ex60", {
+            "entities" : qSketchRegion(id + "sk60"),
+            "direction" : vector(1, 0, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 12.5 * millimeter });
+    opBoolean(context, id + "bo60", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex60", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk61 = newSketchOnPlane(context, id + "sk61", {
+            "sketchPlane" : plane(vector(15, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk61, "c0", { "start" : vector(11.5, 104.5) * millimeter, "end" : vector(8, 104.5) * millimeter });
+    skLineSegment(sk61, "c1", { "start" : vector(8, 104.5) * millimeter, "end" : vector(11.5, 101) * millimeter });
+    skLineSegment(sk61, "c2", { "start" : vector(11.5, 101) * millimeter, "end" : vector(11.5, 104.5) * millimeter });
+    skSolve(sk61);
+    opExtrude(context, id + "ex61", {
+            "entities" : qSketchRegion(id + "sk61"),
+            "direction" : vector(1, 0, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 12.5 * millimeter });
+    opBoolean(context, id + "bo61", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex61", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk62 = newSketchOnPlane(context, id + "sk62", {
+            "sketchPlane" : plane(vector(15, 0, 0) * millimeter, vector(1, 0, 0), vector(0, 1, 0)) });
+    skLineSegment(sk62, "c0", { "start" : vector(19, 99.5) * millimeter, "end" : vector(22.5, 99.5) * millimeter });
+    skLineSegment(sk62, "c1", { "start" : vector(22.5, 99.5) * millimeter, "end" : vector(19, 103) * millimeter });
+    skLineSegment(sk62, "c2", { "start" : vector(19, 103) * millimeter, "end" : vector(19, 99.5) * millimeter });
+    skSolve(sk62);
+    opExtrude(context, id + "ex62", {
+            "entities" : qSketchRegion(id + "sk62"),
+            "direction" : vector(1, 0, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 12.5 * millimeter });
+    opBoolean(context, id + "bo62", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex62", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk63 = newSketchOnPlane(context, id + "sk63", {
+            "sketchPlane" : plane(vector(0, 19, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skLineSegment(sk63, "c0", { "start" : vector(24.5, 93) * millimeter, "end" : vector(23.5, 94.3) * millimeter });
+    skLineSegment(sk63, "c1", { "start" : vector(23.5, 94.3) * millimeter, "end" : vector(24.5, 94.3) * millimeter });
+    skLineSegment(sk63, "c2", { "start" : vector(24.5, 94.3) * millimeter, "end" : vector(24.5, 93) * millimeter });
+    skSolve(sk63);
+    opExtrude(context, id + "ex63", {
+            "entities" : qSketchRegion(id + "sk63"),
+            "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 8 * millimeter });
+    opBoolean(context, id + "bo63", { "tools" : qUnion([qCreatedBy(id + "ex0", EntityType.BODY), qCreatedBy(id + "ex63", EntityType.BODY)]),
+            "operationType" : BooleanOperationType.UNION });
+
+    var sk64 = newSketchOnPlane(context, id + "sk64", {
+            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skArc(sk64, "c0", { "start" : vector(20.3, 112) * millimeter, "mid" : vector(23, 114.7) * millimeter, "end" : vector(25.7, 112) * millimeter });
+    skArc(sk64, "c1", { "start" : vector(25.7, 112) * millimeter, "mid" : vector(23, 109.3) * millimeter, "end" : vector(20.3, 112) * millimeter });
+    skSolve(sk64);
+    opExtrude(context, id + "ex64", {
+            "entities" : qSketchRegion(id + "sk64"),
+            "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 35 * millimeter });
+    opBoolean(context, id + "bo64", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex64", EntityType.BODY),
+            "operationType" : BooleanOperationType.SUBTRACTION });
+
+    var sk65 = newSketchOnPlane(context, id + "sk65", {
+            "sketchPlane" : plane(vector(0, -18, 0) * millimeter, vector(0, -1, 0), vector(1, 0, 0)) });
+    skArc(sk65, "c0", { "start" : vector(40.3, 112) * millimeter, "mid" : vector(43, 114.7) * millimeter, "end" : vector(45.7, 112) * millimeter });
+    skArc(sk65, "c1", { "start" : vector(45.7, 112) * millimeter, "mid" : vector(43, 109.3) * millimeter, "end" : vector(40.3, 112) * millimeter });
+    skSolve(sk65);
+    opExtrude(context, id + "ex65", {
+            "entities" : qSketchRegion(id + "sk65"),
+            "direction" : vector(0, 1, 0),
+            "endBound" : BoundingType.BLIND,
+            "endDepth" : 35 * millimeter });
+    opBoolean(context, id + "bo65", { "targets" : qCreatedBy(id + "ex0", EntityType.BODY), "tools" : qCreatedBy(id + "ex65", EntityType.BODY),
             "operationType" : BooleanOperationType.SUBTRACTION });
 
     });
