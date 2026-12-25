@@ -10,6 +10,19 @@ a printable build guide.
 
 ![Assembly](guide/img/assembly.jpg)
 
+## Views
+
+| | | |
+|---|---|---|
+| ![Closed, ISO](screenshots/cad/01_closed_iso.png) | ![Closed, front](screenshots/cad/02_closed_front.png) | ![Closed, side](screenshots/cad/03_closed_side.png) |
+| Closed, ISO | Closed, front | Closed, side |
+| ![Closed, rear](screenshots/cad/05_closed_rear.png) | ![Open, ISO](screenshots/cad/06_open_iso.png) | ![Open, front](screenshots/cad/07_open_front.png) |
+| Closed, rear | Open, ISO | Open, front |
+| ![Body, ISO](screenshots/cad/08_body_iso.png) | ![Body, rear](screenshots/cad/09_body_rear.png) | ![Section at X = 2 mm](screenshots/cad/10_section_x2mm.png) |
+| Body alone, ISO | Body alone, rear | Section at X = 2 mm |
+
+All ten views (plus top) are in [`screenshots/cad/`](screenshots/cad/), taken in the browser viewer (`preview/viewer.html`).
+
 ## What it does
 
 | Metric | Value |
@@ -82,6 +95,7 @@ node cad/preview.mjs                  # -> preview/gripper.json, open preview/vi
 | `onshape/`, `fusion/` | Onshape native build list, FeatureScript, gusset update script; Fusion 360 Python build |
 | `fem/simscale/` | SimScale von Mises contour plots for every study |
 | `guide/` | Printable build guide (PDF) |
+| `screenshots/cad/` | Rendered views of the assembly, open and closed, and the body alone |
 | `preview/`, `inkworks/` | Browser 3D viewer and an interactive "how it works" page |
 | `revC/` | The previous two-jaw revision, kept whole |
 

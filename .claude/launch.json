@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "gripper-viewer", "runtimeExecutable": "node", "runtimeArgs": ["preview/serve.mjs"], "port": 4173 }
+  ]
+}
