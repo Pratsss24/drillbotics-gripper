@@ -139,6 +139,22 @@ the upper plate meets the struts, 3 mm at both strut ends, and a 1 mm chamfer wh
 now at the toe of the gusset: it is still a re-entrant corner, just a gentler one, so this value
 will also creep up a little with mesh refinement. Run: 17 min / 0.56 core hours (Community run 6 of 10).
 
+## Repeat runs — 2026-12-26
+
+Bell crank, finger (sideways, all 4 bores held) and body Rev D.1 were run a second time with
+unchanged geometry, mesh settings, loads and supports, to check the results are repeatable.
+
+| Study | First run | Repeat run | Repeat run time |
+|---|---|---|---|
+| Bell crank | 8.63 MPa | **8.631 MPa** | ~1 min |
+| Finger, sideways | 2.80 MPa | **2.80 MPa** | 1 min, 0.02 core h |
+| Body Rev D.1 | 12.1 MPa | **12.09 MPa** | 19 min, 0.63 core h |
+
+All three reproduce to the displayed precision, so the numbers above do not depend on the run.
+Plots: `rerun_2026-12-26_bellcrank.png`, `rerun_2026-12-26_finger_sideways.png`,
+`rerun_2026-12-26_body_D1.png`. These used Community-plan runs 7–9 of 10; one is left, after which
+SimScale no longer shows numerical results in the post-processor.
+
 ## Summary
 
 | Part | FEM peak | SF on 35 MPa | Verdict |
